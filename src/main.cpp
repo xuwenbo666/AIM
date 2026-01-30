@@ -15,9 +15,14 @@ int main() {
     auto armors = matcher.match(lights);
 
     for (auto& armor : armors) {
-        int num = recognizer.recognize(img);
-        (void)num;
+        cv::Point2f pts[4];
+        armor.points(pts);
+        for (int i = 0; i < 4; i++) {
+            cv::line(img, pts[i], pts[(i + 1) % 4],
+                    cv::Scalar(0, 0, 255), 2);
+        }
     }
+
 
     for (auto& light : lights) {
         cv::Point2f pts[4];
