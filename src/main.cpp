@@ -19,5 +19,18 @@ int main() {
         (void)num;
     }
 
+    for (auto& light : lights) {
+        cv::Point2f pts[4];
+        light.points(pts);
+        for (int i = 0; i < 4; i++) {
+            cv::line(img, pts[i], pts[(i + 1) % 4],
+                     cv::Scalar(0, 255, 0), 2);
+        }
+    }
+
+    cv::imshow("lights", img);
+    cv::waitKey(0);
+
+
     return 0;
 }
