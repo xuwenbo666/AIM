@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(AIM)
+
+set(DEFAULT_CXX_STANDARD 11)
+
+# ===== OpenCV（完全不动你原来的）=====
+set(OpenCV_DIR "F:/opencv4120/opencv/build/x64/vc16/lib")
+find_package(OpenCV REQUIRED)
+include_directories(${OpenCV_INCLUDE_DIRS})
+
+# ===== 你自己的头文件 =====
+include_directories(${PROJECT_SOURCE_DIR}/include)
+
+# ===== 核心库（模块化，符合工程要求）=====
+add_library(core
+    src/light_bar_detector.cpp
+    src/armor_matcher.cpp
+    src/number_recognizer.cpp
+)
+
+target_link_libraries(core ${OpenCV_LIBS})
+
+# ===== 可执行程序 =====
+add_executable(main
+    src/main.cpp
+)
+
+target_link_libraries(main core)

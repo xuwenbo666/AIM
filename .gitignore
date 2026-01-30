@@ -1,0 +1,11 @@
+# build
+build/
+cmake-build-*/
+
+# vscode
+.vscode/
+
+# system
+*.exe
+*.dll
+*.log
