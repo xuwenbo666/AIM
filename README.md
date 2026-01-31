@@ -13,3 +13,5 @@ aim
    └─ number_recognizer.cpp
 
 ```
+需要在cmakelist里改一下opencv lib的地址
+把需要测试的样本放到build/debug中
