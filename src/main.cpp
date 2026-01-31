@@ -60,6 +60,17 @@ int main() {
                      pts[(k + 1) % 4],
                      cv::Scalar(0, 0, 255),
                      2);
+            int num = recognizer.recognize(img, armor);
+        if (num != -1) {//在这里改显示数字的参数
+            cv::putText(img,
+                        std::to_string(num),
+                        armor.center,
+                        cv::FONT_HERSHEY_SIMPLEX,
+                        1.2,
+                        cv::Scalar(0, 255, 255),
+                        1.2);
+        }
+
         }
 
         // 装甲板中心点（蓝色）
@@ -78,6 +89,14 @@ int main() {
         // 6. 数字 ROI 预览（为后续识别准备）
         // ===============================
         cv::Rect roi = armor.boundingRect();
+        int expand_x = static_cast<int>(roi.width * 0.03);
+        int expand_y = static_cast<int>(roi.height * 0.4);
+                
+        roi.x -= expand_x;
+        roi.y -= expand_y;
+        roi.width  += 2 * expand_x;
+        roi.height += 2 * expand_y;
+                
         roi &= cv::Rect(0, 0, img.cols, img.rows);
         if (roi.area() > 0) {
             cv::rectangle(img, roi, cv::Scalar(255, 255, 0), 1);

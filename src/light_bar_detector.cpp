@@ -36,8 +36,8 @@ LightBarDetector::detect(const cv::Mat& frame) {
         float ratio = std::max(w, h) / std::min(w, h);
 
         // 灯条一般是“细长”的
-        if (ratio < 2.0) continue;
-
+        if (ratio < 2.0) continue;//但是要舍去太过细长的
+        if (ratio > 6.0) continue;
         light_bars.push_back(rect);
     }
 

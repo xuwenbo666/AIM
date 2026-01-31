@@ -1,10 +1,17 @@
 #pragma once
+
 #include <opencv2/opencv.hpp>
+#include <map>
 
 class NumberRecognizer {
 public:
     NumberRecognizer();
 
-    // 输入装甲板 ROI，输出数字编号
-    int recognize(const cv::Mat& armor_roi);
+    int recognize(const cv::Mat& src,
+                  const cv::RotatedRect& armor);
+
+private:
+    void loadTemplates();
+
+    std::map<int, cv::Mat> templates_;
 };
